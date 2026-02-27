@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Court | Recursos Gratis para Latinos en UK 🇬🇧</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --clay:#8B3A2A;--clay2:#A84432;--clay-light:#C4614A;--clay-dim:rgba(139,58,42,0.15);
+  --forest:#1A2E1E;--forest2:#243428;--forest3:#2D4132;
+  --gold:#C9A857;--gold2:#E2C278;--gold-dim:rgba(201,168,87,0.1);
+  --cream:#F5EFE0;--cream2:#EDE4D0;--cream3:rgba(245,239,224,0.7);--cream4:rgba(245,239,224,0.4);
+  --text:#F5EFE0;--dim:rgba(245,239,224,0.55);--dim2:rgba(245,239,224,0.25);
+  --border:rgba(245,239,224,0.08);--border2:rgba(245,239,224,0.15);
+  --serif:'Cormorant Garamond',serif;--sans:'Jost',sans-serif;
+}
+body{
+  background:var(--forest);color:var(--text);
+  font-family:var(--sans);font-size:15px;line-height:1.6;
+  min-height:100vh;padding:0;margin:0;
+  display:flex;flex-direction:column;align-items:center;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.8;
+}
+
+.container{
+  max-width:480px;width:100%;padding:40px 20px;
+  position:relative;z-index:1;
+}
+
+/* HEADER */
+.header{
+  text-align:center;margin-bottom:40px;
+  animation:fadeInDown 0.6s ease;
+}
+.avatar{
+  width:100px;height:100px;border-radius:50%;
+  border:3px solid var(--clay);
+  margin:0 auto 20px;
+  background:linear-gradient(135deg,var(--clay),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-size:48px;
+  box-shadow:0 8px 24px rgba(139,58,42,0.3);
+}
+.name{
+  font-family:var(--serif);font-size:32px;font-weight:700;
+  color:var(--cream);margin-bottom:8px;letter-spacing:-0.01em;
+}
+.bio{
+  font-size:15px;color:var(--dim);line-height:1.7;
+  max-width:360px;margin:0 auto 20px;font-weight:300;
+}
+.badge-free{
+  display:inline-block;
+  background:#00E676;color:#000;
+  padding:6px 16px;border-radius:20px;
+  font-size:12px;font-weight:700;
+  letter-spacing:0.06em;text-transform:uppercase;
+}
+
+/* LINKS */
+.links{
+  display:flex;flex-direction:column;gap:16px;
+  margin-bottom:32px;
+}
+.link-card{
+  background:var(--forest2);
+  border:2px solid rgba(0,230,118,0.3);
+  border-radius:12px;padding:24px;
+  text-decoration:none;
+  display:flex;align-items:flex-start;gap:16px;
+  transition:all 0.3s;
+  position:relative;overflow:hidden;
+}
+.link-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,230,118,0.1),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.link-card:hover{
+  border-color:#00E676;
+  transform:translateY(-4px);
+  box-shadow:0 8px 24px rgba(0,230,118,0.3);
+}
+.link-card:hover::before{opacity:1}
+.link-icon{
+  width:48px;height:48px;
+  background:linear-gradient(135deg,#00E676,#00C853);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;flex-shrink:0;
+  position:relative;z-index:1;
+}
+.link-content{
+  flex:1;position:relative;z-index:1;
+}
+.link-title{
+  font-size:16px;font-weight:700;color:var(--cream);
+  margin-bottom:8px;line-height:1.4;
+}
+.link-desc{
+  font-size:13px;color:var(--dim);
+  line-height:1.6;
+}
+
+/* SOCIAL */
+.social{
+  display:flex;gap:16px;justify-content:center;
+  margin-top:40px;padding-top:32px;
+  border-top:1px solid var(--border);
+}
+.social-link{
+  width:48px;height:48px;
+  background:var(--forest2);
+  border:1px solid var(--border2);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+  text-decoration:none;
+  transition:all 0.3s;
+}
+.social-link:hover{
+  background:var(--clay);
+  border-color:var(--clay);
+  transform:translateY(-4px) scale(1.1);
+  box-shadow:0 8px 20px rgba(139,58,42,0.4);
+}
+
+/* FOOTER */
+.footer{
+  text-align:center;padding:20px;
+  font-size:12px;color:var(--dim2);
+  margin-top:40px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeInDown{
+  from{opacity:0;transform:translateY(-20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.animate{
+  animation:fadeInUp 0.6s ease backwards;
+}
+.animate-1{animation-delay:0.1s}
+.animate-2{animation-delay:0.2s}
+.animate-3{animation-delay:0.3s}
+.animate-4{animation-delay:0.4s}
+.animate-5{animation-delay:0.5s}
+
+@media(max-width:480px){
+  .container{padding:30px 16px}
+  .name{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="avatar">🎾</div>
+    <div class="name">Financial Court</div>
+    <div class="bio">
+      Recursos financieros gratuitos<br>
+      para latinos que viven en UK 🇬🇧
+    </div>
+    <div class="badge-free">✨ TODO GRATIS</div>
+  </div>
+
+  <!-- RECURSOS GRATIS -->
+  <div class="links">
+    <a href="https://notion.so/tu-link-calculadora" class="link-card animate animate-1">
+      <div class="link-icon">💰</div>
+      <div class="link-content">
+        <div class="link-title">Calculadora de Presupuesto Mensual Marzo-Abril (Año Fiscal)</div>
+        <div class="link-desc">Para saber cuánto dinero te queda realmente cada mes</div>
+      </div>
+    </a>
+
+    <a href="https://notion.so/tu-link-transporte" class="link-card animate animate-2">
+      <div class="link-icon">🚇</div>
+      <div class="link-content">
+        <div class="link-title">Guía Maestra de Transporte en Londres</div>
+        <div class="link-desc">Paso a paso para vincular Railcard y ahorrar 33% en Oyster</div>
+      </div>
+    </a>
+
+    <a href="https://notion.so/tu-link-comida" class="link-card animate animate-3">
+      <div class="link-icon">🍜</div>
+      <div class="link-content">
+        <div class="link-title">Checklist de Supervivencia: Supermercados y Hacks de Comida</div>
+        <div class="link-desc">Itsu, Too Good To Go y tarjetas de lealtad · Cómo comer bien gastando menos</div>
+      </div>
+    </a>
+
+    <a href="https://notion.so/tu-link-bancos-estudiantes" class="link-card animate animate-4">
+      <div class="link-icon">🎓</div>
+      <div class="link-content">
+        <div class="link-title">Directorio de Bancos para Estudiantes</div>
+        <div class="link-desc">Comparativa de beneficios y recompensas 2026 · Switch bonuses</div>
+      </div>
+    </a>
+
+    <a href="https://notion.so/tu-link-bancos-residentes" class="link-card animate animate-5">
+      <div class="link-icon">🏦</div>
+      <div class="link-content">
+        <div class="link-title">Directorio de Bancos para Residentes</div>
+        <div class="link-desc">Comparativa de beneficios, cashback y recompensas 2026</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- SOCIAL MEDIA -->
+  <div class="social">
+    <a href="https://instagram.com/tu-handle" class="social-link" title="Instagram">📷</a>
+    <a href="https://tiktok.com/@tu-handle" class="social-link" title="TikTok">🎵</a>
+    <a href="mailto:hola@financialcourt.com" class="social-link" title="Email">✉️</a>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    © 2025 Financial Court · Hecho para latinos en UK
+  </div>
+</div>
+
+</body>
+</html>
